@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Inauguração - G30 Inteligência Automotiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; transition: background 0.3s ease; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; transition: all 0.2s ease; }
+        .glass-card:hover { border-color: rgba(249, 115, 22, 0.4); }
+        .step-active { border-left: 4px solid #f97316; background: rgba(249, 115, 22, 0.1); }
+        .checkbox-custom:checked + label { text-decoration: line-through; color: #94a3b8; }
+        label { cursor: pointer; user-select: none; }
+        
+        /* Custom Progress Bar Shadow */
+        .progress-shadow { box-shadow: 0 0 15px rgba(249, 115, 22, 0.3); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
+
+        @media print {
+            body { background-color: white !important; color: black !important; padding: 0 !important; }
+            .glass-card { background: white !important; border: 1px solid #ddd !important; color: black !important; backdrop-filter: none !important; box-shadow: none !important; break-inside: avoid; }
+            .no-print, button, .fixed { display: none !important; }
+            .text-slate-400, .text-slate-300 { color: #555 !important; }
+            .text-white { color: black !important; }
+            .bg-slate-800\/50 { background: #f9f9f9 !important; border: 1px solid #eee !important; }
+            h1, h2, h3 { color: black !important; }
+            .step-active { border-left: 4px solid #f97316 !important; background: #fffaf0 !important; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tight text-white flex items-center">
+                    🚀 <span class="ml-3">Dashboard de Inauguração</span>
+                </h1>
+                <p class="text-slate-400 mt-2">Plano de Voo: 15 dias para a abertura oficial da <strong>G30</strong>.</p>
+            </div>
+            <div class="flex gap-3 no-print">
+                <div class="glass-card px-6 py-3 text-center">
+                    <span class="block text-xs uppercase text-slate-400 font-bold tracking-widest">Status</span>
+                    <span id="status-text" class="text-orange-500 font-bold">EM PREPARAÇÃO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar Section -->
+        <div class="mb-10 no-print">
+            <div class="flex justify-between items-end mb-2">
+                <span class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Progresso da Organização</span>
+                <span id="progress-percent" class="text-2xl font-bold text-orange-500">0%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-4 overflow-hidden border border-slate-700">
+                <div id="progress-bar" class="bg-gradient-to-r from-orange-600 to-orange-400 h-full transition-all duration-500 ease-out progress-shadow" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Timeline (Left Column) -->
+            <div class="lg:col-span-1 space-y-6">
+                <h2 class="text-xl font-bold flex items-center mb-4"><span class="mr-2">📅</span> Cronograma Digital</h2>
+                
+                <div class="glass-card p-5 step-active">
+                    <div class="flex justify-between">
+                        <h3 class="font-bold text-orange-500">Dias 15 a 10: Aquecimento</h3>
+                        <span class="text-[10px] bg-orange-500 text-white px-2 py-0.5 rounded-full h-fit">ATUAL</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mt-2">Teasers misteriosos, bastidores da montagem e enquetes de expectativa.</p>
+                </div>
+
+                <div class="glass-card p-5 opacity-80 border-l-4 border-slate-600">
+                    <h3 class="font-bold text-slate-100">Dias 09 a 06: Diferenciais</h3>
+                    <p class="text-sm text-slate-300 mt-2">Vídeos curtos do espaço, depoimento do dono e spoilers do estoque.</p>
+                </div>
+
+                <div class="glass-card p-5 opacity-80 border-l-4 border-slate-600">
+                    <h3 class="font-bold text-slate-100">Dias 05 a 03: Convite</h3>
+                    <p class="text-sm text-slate-300 mt-2">Vídeo-convite oficial, parcerias com influenciadores e divulgação de endereço.</p>
+                </div>
+
+                <div class="glass-card p-5 opacity-80 border-l-4 border-slate-600">
+                    <h3 class="font-bold text-slate-100">Dias 02 e 01: Esquenta Final</h3>
+                    <p class="text-sm text-slate-300 mt-2">Expectativa máxima, equipe animada e últimos preparativos ao vivo.</p>
+                </div>
+
+                <div class="glass-card p-5 bg-gradient-to-r from-orange-600 to-red-600 border-none">
+                    <h3 class="font-bold text-white">Dia 0: A GRANDE INAUGURAÇÃO</h3>
+                    <p class="text-sm text-white/90 mt-2">Live Store, brindes, ofertas exclusivas e depoimentos reais.</p>
+                </div>
+            </div>
+
+            <!-- Management Sections (Right Side) -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Cards de Pilares -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Organização -->
+                    <div class="glass-card p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="p-2 bg-blue-500/20 rounded-lg mr-3">🏢</div>
+                            <h2 class="text-lg font-bold">1. Organização da Loja</h2>
+                        </div>
+                        <div class="space-y-3" id="checklist-tasks">
+                            <div class="flex items-center group">
+                                <input type="checkbox" id="check1" class="checkbox-custom h-5 w-5 bg-slate-700 border-slate-600 rounded text-orange-500 focus:ring-orange-500 cursor-pointer">
+                                <label for="check1" class="ml-3 text-sm text-slate-300 group-hover:text-white transition-colors">Decoração (balões e tapete vermelho)</label>
+                            </div>
+                            <div class="flex items-center group">
+                                <input type="checkbox" id="check2" class="checkbox-custom h-5 w-5 bg-slate-700 border-slate-600 rounded text-orange-500 focus:ring-orange-500 cursor-pointer">
+                                <label for="check2" class="ml-3 text-sm text-slate-300 group-hover:text-white transition-colors">Buffet de boas-vindas (café/petiscos)</label>
+                            </div>
+                            <div class="flex items-center group">
+                                <input type="checkbox" id="check3" class="checkbox-custom h-5 w-5 bg-slate-700 border-slate-600 rounded text-orange-500 focus:ring-orange-500 cursor-pointer">
+                                <label for="check3" class="ml-3 text-sm text-slate-300 group-hover:text-white transition-colors">Som ambiente / DJ contratado</label>
+                            </div>
+                            <div class="flex items-center group">
+                                <input type="checkbox" id="check4" class="checkbox-custom h-5 w-5 bg-slate-700 border-slate-600 rounded text-orange-500 focus:ring-orange-500 cursor-pointer">
+                                <label for="check4" class="ml-3 text-sm text-slate-300 group-hover:text-white transition-colors">Equipe uniformizada e treinada</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brindes & Promoções -->
+                    <div class="glass-card p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="p-2 bg-purple-500/20 rounded-lg mr-3">🎁</div>
+                            <h2 class="text-lg font-bold">2. Brindes & Atrações</h2>
+                        </div>
+                        <ul class="text-sm text-slate-300 space-y-3">
+                            <li class="flex items-center">
+                                <span class="mr-3">✨</span> 
+                                <span>Brindes: Chaveiros e Aromatizantes</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="mr-3">🎟️</span> 
+                                <span>Sorteio: Vale-combustível e Lavagens</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="mr-3">💰</span> 
+                                <span>Promoção: Tanque Cheio p/ quem fechar</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="mr-3">📸</span> 
+                                <span>Fotógrafo dedicado para conteúdo</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Divulgação Strategy -->
+                <div class="glass-card p-8">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">📣 Plano de Ataque de Divulgação</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                            <div class="flex items-center mb-2">
+                                <span class="text-orange-400 font-bold">Canais Ativos</span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Convites digitais via WhatsApp para base antiga, parcerias com influenciadores locais e anúncios patrocinados no Instagram focados em geolocalização.
+                            </p>
+                        </div>
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                            <div class="flex items-center mb-2">
+                                <span class="text-green-400 font-bold">Metas do Dia D</span>
+                            </div>
+                            <ul class="text-[11px] text-slate-400 space-y-1">
+                                <li>• Captar 20 depoimentos em vídeo.</li>
+                                <li>• Converter 5 vendas diretas.</li>
+                                <li>• Gerar 50 novos leads para o funil.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Dashboard -->
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="glass-card p-4 flex-1 text-center">
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Pós-Evento</p>
+                        <p class="text-sm mt-1">Agradecimento + Melhores Momentos + Condição Estendida</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="reset-btn" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-4 px-6 rounded-xl transition no-print">
+                            🔄 Reiniciar
+                        </button>
+                        <button onclick="window.print()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-8 rounded-xl transition shadow-lg shadow-orange-900/20 flex items-center justify-center flex-1 md:flex-none">
+                            🖨️ Imprimir Plano
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensagem de motivação fixa -->
+    <div class="fixed bottom-6 right-6 bg-slate-900 border border-slate-700 p-4 rounded-2xl shadow-2xl max-w-xs hidden md:block no-print">
+        <p class="text-xs italic text-slate-400">"O sucesso não vem da sorte, vem da execução consistente. Vamos pra cima!"</p>
+        <p class="text-xs font-bold mt-2 text-orange-500">— Consultor CS G30</p>
+    </div>
+
+    <script>
+        // Seleção de elementos
+        const checkboxes = document.querySelectorAll('.checkbox-custom');
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('progress-percent');
+        const statusText = document.getElementById('status-text');
+        const resetBtn = document.getElementById('reset-btn');
+
+        // Chave para o LocalStorage
+        const STORAGE_KEY = 'g30_dashboard_tasks';
+
+        // Função para atualizar o progresso
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = document.querySelectorAll('.checkbox-custom:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+
+            progressBar.style.width = percentage + '%';
+            progressPercent.innerText = percentage + '%';
+
+            // Salvar estado no LocalStorage
+            const state = Array.from(checkboxes).map(cb => ({
+                id: cb.id,
+                checked: cb.checked
+            }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+            // Atualizar Status visual se tudo estiver pronto
+            if (percentage === 100) {
+                statusText.innerText = "PRONTO PARA DECOLAR";
+                statusText.className = "text-green-500 font-bold";
+            } else {
+                statusText.innerText = "EM PREPARAÇÃO";
+                statusText.className = "text-orange-500 font-bold";
+            }
+        }
+
+        // Carregar estado salvo
+        function loadState() {
+            const savedState = localStorage.getItem(STORAGE_KEY);
+            if (savedState) {
+                const state = JSON.parse(savedState);
+                state.forEach(item => {
+                    const cb = document.getElementById(item.id);
+                    if (cb) cb.checked = item.checked;
+                });
+            }
+            updateProgress();
+        }
+
+        // Event Listeners
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', updateProgress);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if(confirm('Deseja limpar todo o progresso do checklist?')) {
+                checkboxes.forEach(cb => cb.checked = false);
+                updateProgress();
+            }
+        });
+
+        // Inicialização
+        window.onload = loadState;
+    </script>
+</body>
+</html>
